@@ -1,0 +1,51 @@
+name: Enterprise Intelligence CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Check Python syntax
+        run: python -m compileall -q app src
+
+      - name: Test monitoring module
+        run: |
+          python - <<'PY'
+          import importlib.util
+          import tempfile
+          from pathlib import Path
+
+          spec = importlib.util.spec_from_file_location(
+              "monitoring", "src/monitoring.py"
+          )
+          module = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(module)
+
+          module.LOG_FILE = Path(tempfile.gettempdir()) / "ci_monitoring_test.jsonl"
+          module.LOG_FILE.unlink(missing_ok=True)
+
+          @module.monitor_function
+          def sample():
+              return "CI test passed"
+
+          assert sample() == "CI test passed"
+          assert module.LOG_FILE.exists()
+          assert "function_success" in module.LOG_FILE.read_text()
+
+          module.LOG_FILE.unlink(missing_ok=True)
+          print("Monitoring test: PASS")
+          PY
