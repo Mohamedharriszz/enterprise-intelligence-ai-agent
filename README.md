@@ -1,91 +1,145 @@
 # Enterprise Intelligence
 ## Autonomous AI Knowledge & Workflow Agent
 
-An AI-powered enterprise knowledge assistant prototype
-built using Python, RAG, FAISS, hybrid retrieval,
-Cross-Encoder reranking, FastAPI and SQLite.
+An AI-powered enterprise knowledge assistant prototype built with Python, Retrieval-Augmented Generation (RAG), FAISS, hybrid search, Cross-Encoder reranking, FastAPI and Streamlit.
 
-### Project capabilities
+[![CI](https://github.com/Mohamedharriszz/enterprise-intelligence-ai-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/Mohamedharriszz/enterprise-intelligence-ai-agent/actions)
 
-- Document ingestion: PDF, DOCX, TXT and CSV
-- Text cleaning and document chunking
-- Sentence Transformer embeddings
-- FAISS vector search
-- Retrieval-Augmented Generation (RAG)
-- Hybrid semantic and BM25 retrieval
-- Cross-Encoder reranking
-- Source citations
-- Rule-based agent tool routing
-- Read-only SQLite employee analytics
-- FastAPI backend
-- Streamlit dashboard
-- Initial evaluation and input-security checks
-- Structured monitoring and event logging
+## Architecture
 
-### Architecture
+The following diagram shows the implemented system flow.
 
-Documents -> Processing -> Embeddings -> FAISS
-           -> Hybrid Retrieval -> Reranking
-           -> Agent Tools -> FastAPI -> Dashboard
+```mermaid
+flowchart TD
+    A[Enterprise Documents<br/>PDF, DOCX, TXT, CSV] --> B[Document Ingestion]
+    B --> C[Text Cleaning and Chunking]
+    C --> D[Sentence Transformer Embeddings]
+    D --> E[FAISS Vector Index]
+    C --> F[BM25 Keyword Index]
 
-### Project structure
+    E --> G[Hybrid Retrieval]
+    F --> G
+    G --> H[Cross-Encoder Reranking]
+    H --> I[Extractive Answer Selection]
+    I --> J[Source Citations]
+
+    K[User Query] --> L[Deterministic Agent Router]
+    L --> G
+    L --> M[Approved Analytics Tools]
+    M --> N[Read-only SQLite Database]
+
+    J --> O[FastAPI Backend]
+    N --> O
+    O --> P[Streamlit Dashboard]
+
+    L --> Q[Monitoring and Event Logging]
+    O --> Q
+```
+
+## Main capabilities
+
+- Document ingestion: PDF, DOCX, TXT and CSV.
+- Text cleaning, processing and chunking.
+- Sentence Transformer embeddings.
+- FAISS semantic vector search.
+- Hybrid semantic and BM25 retrieval.
+- Cross-Encoder reranking.
+- Retrieval-Augmented Generation with source citations.
+- Deterministic agent tool routing.
+- Read-only SQLite employee analytics.
+- FastAPI backend with health, tools, ask and analytics endpoints.
+- Streamlit dashboard.
+- Initial evaluation, input-security checks and monitoring.
+
+## Technology stack
+
+| Area | Technology |
+|---|---|
+| Language | Python |
+| Embeddings | Sentence Transformers |
+| Vector search | FAISS |
+| Keyword search | BM25 |
+| Reranking | Cross-Encoder |
+| API | FastAPI |
+| Dashboard | Streamlit |
+| Analytics | SQLite |
+| Monitoring | Structured JSONL logs |
+| CI | GitHub Actions |
+
+## Repository structure
 
 ```text
-Enterprise_Intelligence/
-  data/
-    raw/
-    processed/
-    vector_db/
-  src/
-    monitoring.py
-  app/
-    dashboard.py
-  tests/
-  artifacts/
-  logs/
-  README.md
-  requirements.txt
+enterprise-intelligence-ai-agent/
+├── .github/
+│   └── workflows/
+│       └── ci.yml
+├── app/
+│   └── dashboard.py
+├── artifacts/
+│   └── stage_reports/
+├── src/
+│   └── monitoring.py
+├── .gitignore
+├── README.md
+└── requirements.txt
 ```
 
-### Current validation
+Runtime data, vector indexes, databases and logs are generated or maintained separately and are not included in this curated source release.
 
+## Validation
+
+- Stage 4: Initial RAG evaluation completed.
+- Stage 5: Hybrid retrieval and reranking evaluated.
+- Stage 6: Agent tools and SQLite analytics validated.
+- Stage 7: FastAPI endpoints validated.
 - Stage 8: 14/14 initial validation tests passed.
-- Stage 9: 5/5 initial validation tests passed.
-- Dashboard manually tested on Android.
-- API citations verified.
+- Stage 9: Dashboard initial validation completed.
+- Stage 10: Monitoring, documentation and GitHub release work completed.
+- Stage 10.2: GitHub Actions CI workflow passed its initial run.
 
-### Important limitations
+These are project-specific initial validation results, not a claim of production certification.
 
-This is a portfolio prototype, not a production
-enterprise deployment.
+## Important limitations
 
-The current answer-generation pipeline uses
-extractive sentence selection. The agent uses
-deterministic tool routing rather than fully
-autonomous LLM planning.
+This is a portfolio prototype, not a production enterprise deployment.
 
-The employee analytics data is fictional.
-Evaluation uses a small sample document collection.
+- Answer generation currently uses extractive sentence selection.
+- Agent tool routing is deterministic and keyword-based, not fully autonomous LLM planning.
+- Employee analytics records are fictional.
+- Evaluation uses a small sample document collection.
+- Security checks are prototype-level and do not replace a full security audit.
+- The application has not been deployed as a publicly available production service.
 
-### Run locally
+## Monitoring
 
-Install dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
-Start the API and dashboard using the project
-runtime setup. Configure the API URL for the
-environment where the dashboard is running.
-
-### Monitoring
-
-Structured events are stored in:
+Structured application events are recorded in:
 
 `logs/agent_events.jsonl`
 
-### Roadmap
+The monitoring module uses a project-relative path so it can work across different project locations.
 
-Stages 1-9: Initial implementation and validation.
-Stage 10: Monitoring, documentation and release.
+## Continuous integration
+
+GitHub Actions automatically runs:
+
+1. Repository checkout.
+2. Python environment setup.
+3. Python syntax validation.
+4. Monitoring module test.
+
+The workflow runs on pushes and pull requests targeting `main`.
+
+## Future improvements
+
+- LLM-based answer generation with grounded citations.
+- More comprehensive automated evaluation.
+- Stronger authentication and authorization.
+- Production-grade database and security controls.
+- Cloud deployment and observability.
+- More robust agent planning and tool orchestration.
+
+## Maintainer
+
+Mohamed Harris
+
+GitHub: https://github.com/Mohamedharriszz
