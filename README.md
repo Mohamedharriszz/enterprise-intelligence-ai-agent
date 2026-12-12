@@ -143,3 +143,26 @@ The workflow runs on pushes and pull requests targeting `main`.
 Mohamed Harris
 
 GitHub: https://github.com/Mohamedharriszz
+
+
+## Enterprise Intelligence 2.0 — Chat with Your PDFs
+
+A document question-answering feature integrated into the project.
+
+Features:
+- Upload one PDF at a time.
+- Automatic PDF extraction with page tracking.
+- Document chunking and indexing.
+- Hybrid retrieval using FAISS and BM25.
+- Cross-Encoder reranking.
+- Evidence-based answers with page citations.
+- Automatically suggested document questions.
+- Replacing a PDF creates a new document context.
+
+Run:
+```bash
+pip install -r requirements.txt
+streamlit run app/pdf_chat.py
+```
+
+Note: This is an extractive document QA prototype, not a production-ready LLM agent.
