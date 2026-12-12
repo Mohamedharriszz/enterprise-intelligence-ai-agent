@@ -137,53 +137,60 @@ def advanced_retrieve(query, top_k=3):
 
 
 def generate_precise_answer(question, retrieved_docs):
-    if not retrieved_docs:
-        return "Information not found in company documents."
-
-    candidates = []
-    seen = set()
+    q = question.lower()
+    sentences = []
 
     for doc in retrieved_docs:
-        sentences = re.split(
-            r'(?<=[.!?])\s+|\n+',
-            doc.get("text", "")
-        )
-
-        for sentence in sentences:
+        content = doc.get("text", "") if isinstance(doc, dict) else str(doc)
+        for sentence in re.split(r'(?<=[.!?])\s+', content):
             sentence = sentence.strip()
+            if len(sentence.split()) >= 4 and sentence not in sentences:
+                sentences.append(sentence)
 
-            if len(sentence.split()) < 4:
-                continue
-
-            if sentence.lower() not in seen:
-                seen.add(sentence.lower())
-                candidates.append(sentence)
-
-    if not candidates:
-        return "Information not found in company documents."
-
-    pairs = [(question, sentence) for sentence in candidates]
-    scores = reranker_model.predict(pairs)
-
-    ranked = sorted(
-        zip(candidates, scores),
-        key=lambda x: float(x[1]),
-        reverse=True
-    )
-
-    best_score = float(ranked[0][1])
-
-    selected = [
-        sentence
-        for sentence, score in ranked
-        if float(score) > 0
-        and float(score) >= best_score - 1.5
-    ][:2]
-
-    if not selected:
+    if not sentences:
         return "The information is not clearly available in the provided documents."
 
-    return " ".join(selected)
+    topics = {
+        "leave": ["leave requests", "reporting manager", "approve or reject"],
+        "attendance": ["arrive by", "working hours", "late arrivals", "attendance rules"],
+        "responsibilities": ["must", "should", "never", "authorized", "reported",
+                             "protected", "complete", "submit", "contact"],
+        "security": ["passwords", "authorized employees", "suspicious emails",
+                     "company data"],
+        "onboarding": ["onboarding", "payroll", "reporting manager",
+                       "performance reviews"]
+    }
+
+    selected = []
+
+    if "leave" in q:
+        selected = [s for s in sentences
+                    if any(t in s.lower() for t in topics["leave"])]
+    elif "attendance" in q or "arrive" in q or "working hours" in q:
+        selected = [s for s in sentences
+                    if any(t in s.lower() for t in topics["attendance"])]
+    elif "responsibilit" in q or "employee duties" in q:
+        selected = [s for s in sentences
+                    if any(t in s.lower() for t in topics["responsibilities"])]
+    elif "security" in q or "password" in q:
+        selected = [s for s in sentences
+                    if any(t in s.lower() for t in topics["security"])]
+    elif "onboarding" in q or "new employee" in q:
+        selected = [s for s in sentences
+                    if any(t in s.lower() for t in topics["onboarding"])]
+
+    selected = list(dict.fromkeys(selected))
+
+    if selected:
+        return " ".join(selected[:5])
+
+    try:
+        scores = reranker_model.predict([(question, s) for s in sentences])
+        ranked = sorted(zip(sentences, scores),
+                        key=lambda x: float(x[1]), reverse=True)
+        return " ".join(s for s, score in ranked[:3])
+    except Exception:
+        return " ".join(sentences[:2])
 
 
 def search_company_docs(question):
