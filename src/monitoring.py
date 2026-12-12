@@ -1,13 +1,11 @@
-
 import json
 import time
 from pathlib import Path
 from datetime import datetime
 from functools import wraps
 
-PROJECT = Path(
-    "/content/drive/MyDrive/Enterprise_Intelligence"
-)
+# Store logs relative to the project directory
+PROJECT = Path(__file__).resolve().parents[1]
 LOG_FILE = PROJECT / "logs" / "agent_events.jsonl"
 
 def log_event(event_type, details=None, duration_ms=None):
@@ -22,7 +20,7 @@ def log_event(event_type, details=None, duration_ms=None):
     LOG_FILE.parent.mkdir(parents=True, exist_ok=True)
 
     with open(LOG_FILE, "a", encoding="utf-8") as f:
-        f.write(json.dumps(event) + "\n")
+        f.write(json.dumps(event) + "\\n")
 
     return event
 

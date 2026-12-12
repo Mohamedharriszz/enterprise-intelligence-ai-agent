@@ -58,7 +58,7 @@ if page == "Overview":
     st.header("Project Overview")
 
     c1, c2, c3 = st.columns(3)
-    c1.metric("Development Stages", "8 / 10")
+    c1.metric("Validated Stages", "10 / 10")
     c2.metric("Stage 8 Tests", "14 / 14")
     c3.metric(
         "Backend API",
@@ -77,7 +77,7 @@ if page == "Overview":
     - Evaluation and security checks
     """)
 
-    st.info("Stage 9: Dashboard and deployment. Stage 10: MLOps and release.")
+    st.success("All 10 development stages passed initial validation. Production deployment remains a future improvement.")
 
 elif page == "AI Assistant":
     st.header("Ask Enterprise AI")
