@@ -1,0 +1,14 @@
+fastapi
+uvicorn
+pydantic
+streamlit
+requests
+sentence-transformers
+transformers
+torch
+faiss-cpu
+rank-bm25
+numpy
+pandas
+python-docx
+pypdf

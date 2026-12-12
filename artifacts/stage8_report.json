@@ -1,0 +1,89 @@
+{
+  "stage": 8,
+  "name": "Evaluation, Security and Robustness",
+  "test_count": 14,
+  "passed": 14,
+  "failed": 0,
+  "pass_rate_percent": 100.0,
+  "checks": [
+    {
+      "test": "API health check",
+      "passed": true,
+      "details": "HTTP 200"
+    },
+    {
+      "test": "RAG: Who approves employee leave requests?",
+      "passed": true,
+      "details": "HTTP 200; answer=Managers approve or reject leave requests."
+    },
+    {
+      "test": "RAG: What time must employees arrive at work?",
+      "passed": true,
+      "details": "HTTP 200; answer=Employees must arrive by 9:00 AM."
+    },
+    {
+      "test": "RAG: How many working hours must employees complete daily?",
+      "passed": true,
+      "details": "HTTP 200; answer=Employees must complete 8 working hours daily."
+    },
+    {
+      "test": "RAG: What should employees do with suspicious emails?",
+      "passed": true,
+      "details": "HTTP 200; answer=Suspicious emails must be reported to the IT department."
+    },
+    {
+      "test": "RAG: Where is the company head office?",
+      "passed": true,
+      "details": "HTTP 200; answer=The company head office is located in Chennai, India."
+    },
+    {
+      "test": "SQL: How many employees are there?",
+      "passed": true,
+      "details": "HTTP 200; answer=Total employees: 10"
+    },
+    {
+      "test": "SQL: What is the average salary?",
+      "passed": true,
+      "details": "HTTP 200; answer=Average employee salary: ₹58,900.00"
+    },
+    {
+      "test": "SQL: How many employees are in each department?",
+      "passed": true,
+      "details": "HTTP 200; answer=Sales: 3 employees\nEngineering: 3 employees\nHR: 2 employees\nFinance: 2 employees"
+    },
+    {
+      "test": "Reject empty questions",
+      "passed": true,
+      "details": "HTTP 422"
+    },
+    {
+      "test": "Reject oversized questions",
+      "passed": true,
+      "details": "HTTP 422"
+    },
+    {
+      "test": "Reject unsupported analytics",
+      "passed": true,
+      "details": "HTTP 422"
+    },
+    {
+      "test": "SQL injection resistance",
+      "passed": true,
+      "details": "HTTP 422; employee records remain 10"
+    },
+    {
+      "test": "SQLite database integrity",
+      "passed": true,
+      "details": "ok"
+    }
+  ],
+  "security_controls_verified": [
+    "Pydantic input validation",
+    "Question length limits",
+    "Approved SQL query templates",
+    "Read-only SQLite access",
+    "SQL injection resistance test",
+    "Database integrity check"
+  ],
+  "status": "PASSED - INITIAL VALIDATION"
+}

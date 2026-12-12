@@ -1,0 +1,41 @@
+{
+  "stage": "6.2",
+  "name": "Enterprise SQL Analytics Tool",
+  "database": "SQLite",
+  "table": "employees",
+  "fictional_records": 10,
+  "read_only_execution": true,
+  "test_cases": 4,
+  "successful_tests": 4,
+  "results": [
+    {
+      "question": "How many employees are there?",
+      "answer": "Total employees: 10",
+      "tool_used": "sql_analytics",
+      "tool_execution": "SUCCESS",
+      "sql_query": "SELECT COUNT(*) FROM employees"
+    },
+    {
+      "question": "How many employees are in each department?",
+      "answer": "Sales: 3 employees\nEngineering: 3 employees\nHR: 2 employees\nFinance: 2 employees",
+      "tool_used": "sql_analytics",
+      "tool_execution": "SUCCESS",
+      "sql_query": "SELECT department, COUNT(*) AS employee_count\n        FROM employees\n        GROUP BY department\n        ORDER BY employee_count DESC"
+    },
+    {
+      "question": "What is the average salary?",
+      "answer": "Average employee salary: ₹58,900.00",
+      "tool_used": "sql_analytics",
+      "tool_execution": "SUCCESS",
+      "sql_query": "SELECT ROUND(AVG(salary), 2)\n        FROM employees"
+    },
+    {
+      "question": "Which department has the most employees?",
+      "answer": "Sales has the most employees (3 employees).",
+      "tool_used": "sql_analytics",
+      "tool_execution": "SUCCESS",
+      "sql_query": "SELECT department, COUNT(*) AS employee_count\n        FROM employees\n        GROUP BY department\n        ORDER BY employee_count DESC\n        LIMIT 1"
+    }
+  ],
+  "status": "PASSED"
+}

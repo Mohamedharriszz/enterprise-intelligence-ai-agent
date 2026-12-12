@@ -1,0 +1,120 @@
+{
+  "stage": 6,
+  "name": "Enterprise Agent and Tool Calling",
+  "agent_type": "Deterministic tool routing with Cross-Encoder sentence ranking",
+  "registered_tools": [
+    "search_company_docs",
+    "search_hr_policy",
+    "search_it_security_policy",
+    "search_employee_handbook"
+  ],
+  "test_cases": 5,
+  "successful_executions": 5,
+  "answer_precision_upgrade": true,
+  "results": [
+    {
+      "question": "Who approves employee leave requests?",
+      "answer": "Managers approve or reject leave requests.",
+      "tool_used": "search_hr_policy",
+      "tool_execution": "SUCCESS",
+      "citations": [
+        {
+          "citation_id": "[1]",
+          "source": "hr_policy.txt",
+          "page": null,
+          "relevance_score": 6.3885,
+          "excerpt": "HUMAN RESOURCES POLICY\n\n1. Leave Policy:\nEmployees must submit leave requests to their reporting manager.\nManagers approve or reject leave requests.\n\n2. Attendance Policy:\nEmployees must arrive by 9:00 AM.\nEmployees must complete 8 working hours daily.\nLate arrivals must be reported to the manager.\n"
+        },
+        {
+          "citation_id": "[2]",
+          "source": "sample_hr_policy.txt",
+          "page": null,
+          "relevance_score": 1.8129,
+          "excerpt": "SAMPLE COMPANY HR POLICY\n\n        1. Employees must follow company attendance rules.\n\n        2. Leave requests must be submitted to the manager.\n\n        3. Employees should follow the official\n        company security and data protection policies.\n\n        4. Customer information must remain confi"
+        }
+      ]
+    },
+    {
+      "question": "What time must employees arrive at work?",
+      "answer": "Employees must arrive by 9:00 AM.",
+      "tool_used": "search_hr_policy",
+      "tool_execution": "SUCCESS",
+      "citations": [
+        {
+          "citation_id": "[1]",
+          "source": "hr_policy.txt",
+          "page": null,
+          "relevance_score": 7.258,
+          "excerpt": "HUMAN RESOURCES POLICY\n\n1. Leave Policy:\nEmployees must submit leave requests to their reporting manager.\nManagers approve or reject leave requests.\n\n2. Attendance Policy:\nEmployees must arrive by 9:00 AM.\nEmployees must complete 8 working hours daily.\nLate arrivals must be reported to the manager.\n"
+        },
+        {
+          "citation_id": "[2]",
+          "source": "sample_hr_policy.txt",
+          "page": null,
+          "relevance_score": -5.7831,
+          "excerpt": "SAMPLE COMPANY HR POLICY\n\n        1. Employees must follow company attendance rules.\n\n        2. Leave requests must be submitted to the manager.\n\n        3. Employees should follow the official\n        company security and data protection policies.\n\n        4. Customer information must remain confi"
+        }
+      ]
+    },
+    {
+      "question": "How many working hours must employees complete daily?",
+      "answer": "Employees must complete 8 working hours daily.",
+      "tool_used": "search_hr_policy",
+      "tool_execution": "SUCCESS",
+      "citations": [
+        {
+          "citation_id": "[1]",
+          "source": "hr_policy.txt",
+          "page": null,
+          "relevance_score": 6.6288,
+          "excerpt": "HUMAN RESOURCES POLICY\n\n1. Leave Policy:\nEmployees must submit leave requests to their reporting manager.\nManagers approve or reject leave requests.\n\n2. Attendance Policy:\nEmployees must arrive by 9:00 AM.\nEmployees must complete 8 working hours daily.\nLate arrivals must be reported to the manager.\n"
+        },
+        {
+          "citation_id": "[2]",
+          "source": "sample_hr_policy.txt",
+          "page": null,
+          "relevance_score": -9.3841,
+          "excerpt": "SAMPLE COMPANY HR POLICY\n\n        1. Employees must follow company attendance rules.\n\n        2. Leave requests must be submitted to the manager.\n\n        3. Employees should follow the official\n        company security and data protection policies.\n\n        4. Customer information must remain confi"
+        }
+      ]
+    },
+    {
+      "question": "What should employees do with suspicious emails?",
+      "answer": "Suspicious emails must be reported to the IT department.",
+      "tool_used": "search_it_security_policy",
+      "tool_execution": "SUCCESS",
+      "citations": [
+        {
+          "citation_id": "[1]",
+          "source": "it_security_policy.txt",
+          "page": null,
+          "relevance_score": 4.8401,
+          "excerpt": "IT SECURITY POLICY\n\nEmployees must use strong passwords.\nPasswords must never be shared.\nCompany systems must only be accessed by authorized employees.\nSuspicious emails must be reported to the IT department.\nCompany data must be backed up regularly."
+        }
+      ]
+    },
+    {
+      "question": "Where is the company head office?",
+      "answer": "The company head office is located in Chennai, India.",
+      "tool_used": "search_hr_policy",
+      "tool_execution": "SUCCESS",
+      "citations": [
+        {
+          "citation_id": "[1]",
+          "source": "hr_policy.txt",
+          "page": null,
+          "relevance_score": 2.6186,
+          "excerpt": "HUMAN RESOURCES POLICY\n\n1. Leave Policy:\nEmployees must submit leave requests to their reporting manager.\nManagers approve or reject leave requests.\n\n2. Attendance Policy:\nEmployees must arrive by 9:00 AM.\nEmployees must complete 8 working hours daily.\nLate arrivals must be reported to the manager.\n"
+        },
+        {
+          "citation_id": "[2]",
+          "source": "sample_hr_policy.txt",
+          "page": null,
+          "relevance_score": -8.8735,
+          "excerpt": "SAMPLE COMPANY HR POLICY\n\n        1. Employees must follow company attendance rules.\n\n        2. Leave requests must be submitted to the manager.\n\n        3. Employees should follow the official\n        company security and data protection policies.\n\n        4. Customer information must remain confi"
+        }
+      ]
+    }
+  ],
+  "status": "PRECISION TEST COMPLETED - REVIEW REQUIRED"
+}

@@ -1,0 +1,33 @@
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+secrets.json
+*token*
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Runtime
+.ipynb_checkpoints/
+.streamlit/secrets.toml
+logs/*.log
+logs/*.jsonl
+
+# Databases and private data
+*.db
+*.sqlite
+*.sqlite3
+data/raw/
+data/processed/
+data/vector_db/
+
+# Temporary files
+*.tmp
+*.bak
+.DS_Store

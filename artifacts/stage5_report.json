@@ -1,0 +1,134 @@
+{
+  "stage": 5,
+  "name": "Advanced Retrieval and Neural Reranking",
+  "semantic_search": true,
+  "bm25_keyword_search": true,
+  "hybrid_search": true,
+  "cross_encoder_reranking": true,
+  "citation_support": true,
+  "evaluation_queries": 5,
+  "results": [
+    {
+      "question": "Who approves employee leave requests?",
+      "ranked_sources": [
+        {
+          "rank": 1,
+          "source": "hr_policy.txt",
+          "rerank_score": 6.3885,
+          "evidence": "HUMAN RESOURCES POLICY\n\n1. Leave Policy:\nEmployees must submit leave requests to their reporting manager.\nManagers approve or reject leave requests.\n\n2. Attendance Policy:\nEmployees must arrive by 9:00 AM.\nEmployees must complete 8 working hours daily.\nLate arrivals must be reported to the manager.\n"
+        },
+        {
+          "rank": 2,
+          "source": "sample_hr_policy.txt",
+          "rerank_score": 1.8129,
+          "evidence": "SAMPLE COMPANY HR POLICY\n\n        1. Employees must follow company attendance rules.\n\n        2. Leave requests must be submitted to the manager.\n\n        3. Employees should follow the official\n        company security and data protection policies.\n\n        4. Customer information must remain confi"
+        },
+        {
+          "rank": 3,
+          "source": "employee_handbook.txt",
+          "rerank_score": -7.4651,
+          "evidence": "EMPLOYEE HANDBOOK\n\nNew employees must complete onboarding.\nEmployees should contact HR for payroll questions.\nEmployees should contact their reporting manager for work-related issues.\nPerformance reviews are conducted by managers."
+        }
+      ]
+    },
+    {
+      "question": "What time must employees arrive at work?",
+      "ranked_sources": [
+        {
+          "rank": 1,
+          "source": "hr_policy.txt",
+          "rerank_score": 7.258,
+          "evidence": "HUMAN RESOURCES POLICY\n\n1. Leave Policy:\nEmployees must submit leave requests to their reporting manager.\nManagers approve or reject leave requests.\n\n2. Attendance Policy:\nEmployees must arrive by 9:00 AM.\nEmployees must complete 8 working hours daily.\nLate arrivals must be reported to the manager.\n"
+        },
+        {
+          "rank": 2,
+          "source": "employee_handbook.txt",
+          "rerank_score": -3.4334,
+          "evidence": "EMPLOYEE HANDBOOK\n\nNew employees must complete onboarding.\nEmployees should contact HR for payroll questions.\nEmployees should contact their reporting manager for work-related issues.\nPerformance reviews are conducted by managers."
+        },
+        {
+          "rank": 3,
+          "source": "sample_hr_policy.txt",
+          "rerank_score": -5.7831,
+          "evidence": "SAMPLE COMPANY HR POLICY\n\n        1. Employees must follow company attendance rules.\n\n        2. Leave requests must be submitted to the manager.\n\n        3. Employees should follow the official\n        company security and data protection policies.\n\n        4. Customer information must remain confi"
+        }
+      ]
+    },
+    {
+      "question": "How many working hours must employees complete daily?",
+      "ranked_sources": [
+        {
+          "rank": 1,
+          "source": "hr_policy.txt",
+          "rerank_score": 6.6288,
+          "evidence": "HUMAN RESOURCES POLICY\n\n1. Leave Policy:\nEmployees must submit leave requests to their reporting manager.\nManagers approve or reject leave requests.\n\n2. Attendance Policy:\nEmployees must arrive by 9:00 AM.\nEmployees must complete 8 working hours daily.\nLate arrivals must be reported to the manager.\n"
+        },
+        {
+          "rank": 2,
+          "source": "employee_handbook.txt",
+          "rerank_score": -4.9505,
+          "evidence": "EMPLOYEE HANDBOOK\n\nNew employees must complete onboarding.\nEmployees should contact HR for payroll questions.\nEmployees should contact their reporting manager for work-related issues.\nPerformance reviews are conducted by managers."
+        },
+        {
+          "rank": 3,
+          "source": "sample_hr_policy.txt",
+          "rerank_score": -9.3841,
+          "evidence": "SAMPLE COMPANY HR POLICY\n\n        1. Employees must follow company attendance rules.\n\n        2. Leave requests must be submitted to the manager.\n\n        3. Employees should follow the official\n        company security and data protection policies.\n\n        4. Customer information must remain confi"
+        }
+      ]
+    },
+    {
+      "question": "Where is the company head office located?",
+      "ranked_sources": [
+        {
+          "rank": 1,
+          "source": "hr_policy.txt",
+          "rerank_score": 3.9273,
+          "evidence": "HUMAN RESOURCES POLICY\n\n1. Leave Policy:\nEmployees must submit leave requests to their reporting manager.\nManagers approve or reject leave requests.\n\n2. Attendance Policy:\nEmployees must arrive by 9:00 AM.\nEmployees must complete 8 working hours daily.\nLate arrivals must be reported to the manager.\n"
+        },
+        {
+          "rank": 2,
+          "source": "sample_hr_policy.txt",
+          "rerank_score": -10.1866,
+          "evidence": "SAMPLE COMPANY HR POLICY\n\n        1. Employees must follow company attendance rules.\n\n        2. Leave requests must be submitted to the manager.\n\n        3. Employees should follow the official\n        company security and data protection policies.\n\n        4. Customer information must remain confi"
+        },
+        {
+          "rank": 3,
+          "source": "it_security_policy.txt",
+          "rerank_score": -10.7902,
+          "evidence": "IT SECURITY POLICY\n\nEmployees must use strong passwords.\nPasswords must never be shared.\nCompany systems must only be accessed by authorized employees.\nSuspicious emails must be reported to the IT department.\nCompany data must be backed up regularly."
+        }
+      ]
+    },
+    {
+      "question": "What are the employee confidentiality rules?",
+      "ranked_sources": [
+        {
+          "rank": 1,
+          "source": "hr_policy.txt",
+          "rerank_score": 3.0789,
+          "evidence": "HUMAN RESOURCES POLICY\n\n1. Leave Policy:\nEmployees must submit leave requests to their reporting manager.\nManagers approve or reject leave requests.\n\n2. Attendance Policy:\nEmployees must arrive by 9:00 AM.\nEmployees must complete 8 working hours daily.\nLate arrivals must be reported to the manager.\n"
+        },
+        {
+          "rank": 2,
+          "source": "sample_hr_policy.txt",
+          "rerank_score": 1.9093,
+          "evidence": "SAMPLE COMPANY HR POLICY\n\n        1. Employees must follow company attendance rules.\n\n        2. Leave requests must be submitted to the manager.\n\n        3. Employees should follow the official\n        company security and data protection policies.\n\n        4. Customer information must remain confi"
+        },
+        {
+          "rank": 3,
+          "source": "it_security_policy.txt",
+          "rerank_score": -2.492,
+          "evidence": "IT SECURITY POLICY\n\nEmployees must use strong passwords.\nPasswords must never be shared.\nCompany systems must only be accessed by authorized employees.\nSuspicious emails must be reported to the IT department.\nCompany data must be backed up regularly."
+        }
+      ]
+    }
+  ],
+  "status": "PASSED - INITIAL VALIDATION",
+  "cross_encoder_quality": {
+    "questions_tested": 5,
+    "hr_policy_ranked_first": 5,
+    "cross_encoder_active": true,
+    "sentence_level_citations": "Future improvement"
+  }
+}
